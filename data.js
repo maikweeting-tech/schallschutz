@@ -32,7 +32,7 @@
 
   /* ---------- 6.2 Kenngrößen (Tab. 4.1) ---------- */
   var kenngroessen = {
-    quelle: 'DIN 4109 · Tab. 4.1',
+    quelle: 'DIN 4109 · Skript Tab. 4.1 (Unterrichtsskript, keine Normtabelle)',
     zeilen: [
       { quelle: 'Wasserinstallation (Versorgung + Abwasser gemeinsam)', groesse: 'L_In', name: 'Installations-Schallpegel', norm: 'DIN 52219' },
       { quelle: 'Sonstige haustechnische Anlagen', groesse: 'L_AF,max', name: 'maximaler Schalldruckpegel', norm: 'in Anlehnung an DIN 52219' },
@@ -68,7 +68,7 @@
 
   /* ---------- Tab. 4.7 – VDI 4100 Schallschutzstufen ---------- */
   var vdi = {
-    quelle: 'VDI 4100 (08.07) · Tab. 4.7',
+    quelle: 'VDI 4100 (08.07) · Skript Tab. 4.7 (Unterrichtsskript) – ersetzt durch VDI 4100:2012-10, prüfbedürftig',
     stufen: ['SSt I', 'SSt II', 'SSt III'],
     zeilen: [
       { kriterium: 'Luftschall zu fremden Aufenthaltsräumen – horizontal', groesse: "R'w", einheit: 'dB', werte: [53, 56, 59], besser: 'hoeher' },
@@ -86,14 +86,14 @@
 
   /* ---------- Tab. 4.8 / 4.9 – Armaturen ---------- */
   var armaturen = {
-    quelle: 'DIN 4109 · Tab. 4.8',
+    quelle: 'DIN 4109 · Skript Tab. 4.8 (Unterrichtsskript)',
     gruppen: [
       { gruppe: 'I', lap: 20, beispiele: 'Auslaufarmaturen, Geräteanschluss-Armaturen, Druckspüler, Spülkästen, Durchflusswassererwärmer' },
       { gruppe: 'II', lap: 30, beispiele: 'Durchgangs-/Drosselarmaturen (Absperr-/Eckventile, Rückflussverhinderer), Druckminderer, Brausen' }
     ]
   };
   var durchfluss = {
-    quelle: 'DIN 4109 · Tab. 4.9',
+    quelle: 'DIN 4109 · Skript Tab. 4.9 (Unterrichtsskript)',
     bedingung: 'max. Durchfluss Q in l/s bei 0,3 MPa (3 bar) Fließdruck',
     klassen: [
       { klasse: 'Z', q: '0,15' }, { klasse: 'A', q: '0,25' }, { klasse: 'B', q: '0,42' },
