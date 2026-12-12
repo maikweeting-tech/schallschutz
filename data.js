@@ -1,12 +1,15 @@
 /* Fachdaten des Schallschutz-Assistenten – die EINZIGE Stelle für Grenzwerte, Karten, Quiz und Checklisten.
- * Stand: DIN 4109 (11.89) + Beiblatt 1 & 2 · VDI 4100 (08.07).
+ * Lernstand: DIN 4109 (11.89) + Bbl. 1 & 2 (Grenzwert Wasserinstallation nach A1:2001) · VDI 4100 (08.07).
+ * Beide Ausgaben sind ersetzt (DIN 4109-1/-2:2018-01, VDI 4100:2012-10) – Werte prüfbedürftig, nicht für Nachweise.
  * Tabellen- und Bildnummern nach der Lernunterlage (Buchvorlage).
  * Alle Werte sind vom Nutzer gegen die Originalnorm bzw. Schneider Bautabellen zu prüfen.
  * Textauszeichnung: **fett**; Formelzeichen wie L_In, L_AF,max, R'w, L'n,w werden in der App tiefgestellt. */
 (function (root) {
   'use strict';
 
-  var NORMSTAND = 'DIN 4109 (11.89) + Bbl. 1 & 2 · VDI 4100 (08.07)';
+  var NORMSTAND = 'DIN 4109 (11.89) + Bbl. 1 & 2, Wasserinstallation nach DIN 4109/A1:2001 · VDI 4100 (08.07)';
+  // Hinweis auf die geltenden Ausgaben – Ausgabestände prüfbedürftig (gegen DIN Media / MVV TB des Landes prüfen)
+  var NORMSTAND_AKTUELL = 'Ersetzt: DIN 4109 (11.89) durch DIN 4109-1/-2:2018-01 (bauaufsichtlich über die MVV TB eingeführt), VDI 4100 (08.07) durch VDI 4100:2012-10 (andere Kenngrößen D_nT,w / L\'nT,w, SSt I nicht mehr = DIN-Niveau). Die hinterlegten Werte sind Lernstand nach Unterrichtsskript und nicht für Nachweise zu verwenden.';
 
   var kategorien = ['Grundlagen', 'Kenngrößen', 'Grenzwerte', 'VDI 4100', 'Rechnen', 'Schallarten', 'Maßnahmen',
     'Armaturen', 'Nachweis', 'Einzelgeräusche', 'Anlagen', 'Normen'];
@@ -20,11 +23,11 @@
       'Veränderliche Geräte im eigenen Wohnbereich (Staubsauger, Waschmaschine, Küchengeräte) bleiben außer Betracht'],
     vergleich: [
       ['Charakter', '**Mindest**anforderung', '**Erhöhter** Schallschutz (SSt I / II / III)'],
-      ['Rechtliche Wirkung', 'Über das Bauordnungsrecht eingeführt → gilt **automatisch**', 'Muss **vertraglich vereinbart** werden → gilt nicht automatisch'],
+      ['Rechtliche Wirkung', 'Über das Bauordnungsrecht eingeführt → gilt **automatisch** (öffentlich-rechtliches Minimum)', 'Gilt als Regelwerk nur bei **vertraglicher Vereinbarung** – zivilrechtlich kann aber auch ohne Vereinbarung mehr als DIN 4109 geschuldet sein (BGH, Urt. v. 14.06.2007 – VII ZR 45/06)'],
       ['Bezug', 'Schutz gegenüber fremden Räumen', 'Individuell vereinbarte Qualität über der Mindestanforderung']
     ],
     merke: ['SSt I der VDI 4100 = Niveau der DIN 4109. Erst SSt II und III gehen darüber hinaus.',
-      'Ohne vertragliche Vereinbarung schuldet der Unternehmer nur die DIN 4109.']
+      'Ohne vertragliche Vereinbarung schuldet der Unternehmer **nicht automatisch nur** die DIN 4109: Bei Wohnungen mit üblichem Qualitäts- und Komfortstandard ist regelmäßig ein **über den Mindestschallschutz hinausgehender** Schallschutz geschuldet (BGH, Urt. v. 14.06.2007 – VII ZR 45/06).']
   };
 
   /* ---------- 6.2 Kenngrößen (Tab. 4.1) ---------- */
@@ -45,7 +48,7 @@
     { id: 'arbeit', name: 'Unterrichts-/Arbeitsraum' }
   ];
   var grenzwerte = {
-    quelle: 'DIN 4109 (11.89) · Tab. 4.5',
+    quelle: 'DIN 4109 (11.89) mit A1:2001 · Skript Tab. 4.5 – ersetzt durch DIN 4109-1:2018-01 (Kenngröße dort L_AF,max,n), prüfbedürftig',
     einheit: 'dB(A)',
     lueftungsBonus: 5,
     zeilen: [
@@ -193,7 +196,7 @@
   var merksaetze = [
     { titel: 'Was die Norm leistet', saetze: [
       'DIN 4109 schützt gegen Geräusche aus **fremden** Räumen, haustechnischen Anlagen und Betrieben – **nicht** aus dem eigenen Wohnbereich.',
-      'DIN 4109 = **Mindestanforderung**, gilt automatisch. VDI 4100 = **erhöhter** Schallschutz, nur bei vertraglicher Vereinbarung. SSt I = DIN-Niveau.'] },
+      'DIN 4109 = **öffentlich-rechtliche Mindestanforderung**, gilt automatisch. VDI 4100 = **erhöhter** Schallschutz bei vertraglicher Vereinbarung. Zivilrechtlich ist bei Wohnungen üblicher Qualität meist mehr als DIN 4109 geschuldet (BGH, Urt. v. 14.06.2007 – VII ZR 45/06).'] },
     { titel: 'Grenzwerte', saetze: [
       'Wohnen/Schlafen **30 dB(A)**, Unterricht/Arbeit **35 dB(A)**. Einzige Verschärfung: Betriebe nachts **25 dB(A)**. Einzige Erleichterung: Lüftung **+ 5 dB(A)**.'] },
     { titel: 'Kein Bemessungsverfahren', saetze: [
@@ -220,7 +223,7 @@
   var karten = [
     // Grundlagen
     { id: 'k01', kat: 'Grundlagen', f: 'Wogegen schützt die DIN 4109 – und wogegen nicht?', a: 'Schützt gegen Geräusche aus **fremden Räumen**, **haustechnischen Anlagen** und **Betrieben**; **nicht** gegen Geräusche aus dem eigenen Wohnbereich.' },
-    { id: 'k02', kat: 'Grundlagen', f: 'DIN 4109 vs. VDI 4100?', a: 'DIN 4109 = **Mindestanforderung** (gilt automatisch); VDI 4100 = **erhöhter Schallschutz** (SSt I/II/III), nur vertraglich. SSt I = DIN-Niveau.' },
+    { id: 'k02', kat: 'Grundlagen', f: 'DIN 4109 vs. VDI 4100?', a: 'DIN 4109 = **öffentlich-rechtliche Mindestanforderung** (gilt automatisch); VDI 4100 = **erhöhter Schallschutz** (SSt I/II/III) bei vertraglicher Vereinbarung. Achtung: Bei Wohnungen üblicher Qualität ist zivilrechtlich meist mehr als DIN 4109 geschuldet (BGH, Urt. v. 14.06.2007 – VII ZR 45/06).' },
     { id: 'k03', kat: 'Grundlagen', f: 'Welche Geräte im eigenen Wohnbereich bleiben außer Betracht?', a: 'Veränderliche Geräte wie **Staubsauger, Waschmaschine, Küchengeräte**.' },
     { id: 'k04', kat: 'Grundlagen', f: 'Gibt es für haustechnische Anlagen eine geschlossene Bemessungsformel?', a: '**Nein.** Der Pegel ist quantitativ häufig nicht vorhersagbar (Körperschallanregung schwer erfassbar) → Nachweis über **6 konstruktive Bedingungen**.' },
     // Kenngrößen
@@ -279,7 +282,7 @@
     { id: 'k48', kat: 'Anlagen', f: 'Installationsschächte – Maßnahmen?', a: 'Innere Wandflächen mit **Faserdämmstoff ≥ 30 mm**, Abdeckungen sorgfältig ausfugen, Abdeckplatten verschieden dick/schwer.' },
     // Normen
     { id: 'k49', kat: 'Normen', f: 'VDI 4100 – Titel?', a: '„Schallschutz von Wohnungen; Kriterien für Planung und Beurteilung" (08.07).' },
-    { id: 'k50', kat: 'Normen', f: 'Hinterlegte Ausgabestände?', a: 'DIN 4109 (11.89) mit Beiblatt 1 & 2 · VDI 4100 (08.07) – gegen aktuelle Ausgaben prüfen.' },
+    { id: 'k50', kat: 'Normen', f: 'Hinterlegte Ausgabestände?', a: 'DIN 4109 (11.89) mit Beiblatt 1 & 2 (Wasserinstallation nach A1:2001) · VDI 4100 (08.07). **Beide ersetzt**: DIN 4109-1/-2:2018-01 und VDI 4100:2012-10.' },
     { id: 'k51', kat: 'Normen', f: 'Norm für Strahlregler?', a: '**DIN EN 246**.' }
   ];
 
@@ -381,7 +384,7 @@
   ];
 
   var SSD = {
-    NORMSTAND: NORMSTAND, kategorien: kategorien, anwendung: anwendung, kenngroessen: kenngroessen,
+    NORMSTAND: NORMSTAND, NORMSTAND_AKTUELL: NORMSTAND_AKTUELL, kategorien: kategorien, anwendung: anwendung, kenngroessen: kenngroessen,
     raeume: raeume, grenzwerte: grenzwerte, vdi: vdi, armaturen: armaturen, durchfluss: durchfluss,
     pegel: pegel, bedingungen: bedingungen, schallarten: schallarten, quellenMassnahmen: quellenMassnahmen,
     grundriss: grundriss, kennzahlen: kennzahlen, merksaetze: merksaetze, karten: karten, quiz: quiz,

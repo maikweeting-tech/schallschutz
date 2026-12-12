@@ -1,6 +1,10 @@
 # Schallschutz-Assistent – Kurzanleitung
 
 Mobile Web-App (PWA) zum Lernen, Rechnen und Dokumentieren nach DIN 4109 (11.89) + Bbl. 1 & 2 und VDI 4100 (08.07).
+
+> **Achtung Normstand:** Beide Ausgaben sind ersetzt – DIN 4109 durch DIN 4109-1/-2:2018-01, VDI 4100 durch VDI 4100:2012-10. Die hinterlegten Werte sind Lernstand nach Unterrichtsskript (Wasserinstallation 30 dB(A) nach DIN 4109/A1:2001) und nicht für Nachweise zu verwenden. Ausgabestände prüfbedürftig.
+>
+> Rechtlich: DIN 4109 ist das öffentlich-rechtliche Minimum. Bei Wohnungen üblicher Qualität ist zivilrechtlich meist mehr geschuldet (BGH, Urt. v. 14.06.2007 – VII ZR 45/06).
 Läuft komplett ohne Server-Backend; alle Daten bleiben im Browser des Geräts (localStorage, Fotos in IndexedDB).
 
 ## Module

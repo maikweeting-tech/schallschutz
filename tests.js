@@ -17,6 +17,11 @@
     pruefe('Testfall: Grenzwert-Prüfer mit Eingabe "31,1" → nicht erfüllt', C.bewerte('31,1', 30).erfuellt, false);
     pruefe('Testfall: Überschreitung = −1,1 dB Reserve', C.fmt(C.bewerte(r.lges, 30).reserve, 1), '−1,1'.replace('−', '-'));
 
+    // --- Normstand und Rechtsaussage ---
+    pruefe('Hinweis auf geltende Ausgaben vorhanden (DIN 4109-1:2018, VDI 4100:2012)', /4109-1\/-2:2018-01/.test(D.NORMSTAND_AKTUELL) && /VDI 4100:2012-10/.test(D.NORMSTAND_AKTUELL), true);
+    pruefe('Keine Aussage „schuldet nur die DIN 4109“ mehr', /schuldet der Unternehmer nur/.test(JSON.stringify(D)), false);
+    pruefe('Rechtsaussagen nennen das BGH-Urteil', (JSON.stringify(D).match(/VII ZR 45\/06/g) || []).length >= 3, true);
+
     // --- Pegeladdition ---
     pruefe('30 + 30 dB = 33,0 dB', C.fmt(C.pegelAddition([30, 30]).lges, 1), '33,0');
     pruefe('Einzelpegel bleibt unverändert (45 dB)', C.fmt(C.pegelAddition([45]).lges, 1), '45,0');

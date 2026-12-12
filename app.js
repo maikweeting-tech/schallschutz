@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var D = window.SSD, C = window.SSC;
-  var VERSION = '1.0';
+  var VERSION = '1.1';
 
   /* =====================================================================
    * Hilfen
@@ -148,7 +148,7 @@
         return '<tr' + (z.markiert ? ' class="markiert"' : '') + '>' + (z.zellen || z).map(function (c, i) { return '<td class="' + (klassen[i] || '') + '">' + t(c) + '</td>'; }).join('') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }
-  var PRUEFHINWEIS = '<p class="pruefen">Werte nach ' + esc(D.NORMSTAND) + ' – vom Nutzer gegen Originalnorm bzw. Schneider Bautabellen zu prüfen.</p>';
+  var PRUEFHINWEIS = '<p class="pruefen">Werte nach ' + esc(D.NORMSTAND) + ' – vom Nutzer gegen Originalnorm bzw. Schneider Bautabellen zu prüfen. ' + esc(D.NORMSTAND_AKTUELL) + '</p>';
   var KEINE_STATIK = '<div class="karte klein" style="border-left:4px solid var(--rost)"><strong>Hinweis:</strong> Nur Vorbemessung, Lernen und Dokumentation. Die App ersetzt <strong>keine bauakustische Messung</strong>, keine Prüfstatik und keine Tragwerksplanung.</div>';
 
   /* =====================================================================
@@ -223,7 +223,7 @@
       '<div class="kopf">' + felder.map(function (f) { return '<div><small>' + esc(f[0]) + '</small>' + t(f[1]) + '</div>'; }).join('') + '</div>' +
       inhalt +
       '<div class="fuss">Erstellt am ' + esc(zeitDE(new Date().toISOString())) + ' mit dem Schallschutz-Assistenten (v' + VERSION + '). ' +
-      'Hinterlegter Normstand ' + esc(D.NORMSTAND) + ' – zu prüfender Ausgabestand; Werte gegen Originalnorm bzw. Schneider Bautabellen prüfen. ' +
+      'Hinterlegter Normstand ' + esc(D.NORMSTAND) + ' – zu prüfender Ausgabestand; Werte gegen Originalnorm bzw. Schneider Bautabellen prüfen. ' + esc(D.NORMSTAND_AKTUELL) + ' ' +
       'Nur Vorbemessung/Dokumentation – keine bauakustische Messung, keine Prüfstatik.</div></div>';
   }
   function drucke(html) {
@@ -279,7 +279,7 @@
           (letzterQuiz ? '<p class="klein" style="margin-top:10px">Letztes Quiz: <strong class="mono">' + letzterQuiz.prozent + ' %</strong> (' + letzterQuiz.richtig + '/' + letzterQuiz.anzahl + ')</p>' : '') + '</div>' +
           '<div class="karte"><h3>Baustellen-Projekte</h3>' + (PR.length ? proj : '<p class="hinweis klein">Noch kein Projekt angelegt.</p><a class="btn btn-klein" href="#/checkliste">Projekt anlegen</a>') + '</div></div>' +
           '<a class="eintrag" href="#/mehr/einstellungen"><span class="eintrag-icon" style="background:#5b6570">⚙</span><span class="eintrag-text"><b>Einstellungen</b><small>Darstellung, Bearbeiter, Quiz-Länge</small></span></a>' +
-          '<p class="pruefen">Hinterlegt: ' + esc(D.NORMSTAND) + ' – zu prüfender Ausgabestand. Alle Werte gegen Originalnorm bzw. Schneider Bautabellen prüfen.</p>';
+          '<p class="pruefen">Hinterlegt: ' + esc(D.NORMSTAND) + ' – zu prüfender Ausgabestand. Alle Werte gegen Originalnorm bzw. Schneider Bautabellen prüfen. ' + esc(D.NORMSTAND_AKTUELL) + '</p>';
       }
     };
   }
