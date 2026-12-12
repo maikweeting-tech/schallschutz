@@ -1,7 +1,7 @@
 /* Service Worker: macht die App offline nutzbar.
  * Strategie "Netz zuerst": online kommt immer die aktuelle Version, offline der zuletzt geladene Stand aus dem Cache.
  * Bei Änderungen CACHE erhöhen und ?v= in index.html/tests.html anpassen. */
-var CACHE = 'schallschutz-v1';
+var CACHE = 'schallschutz-v2';
 var DATEIEN = ['./', './index.html', './app.css', './data.js', './calc.js', './app.js', './manifest.json',
   './icon.svg', './icon-192.png', './icon-512.png', './skizzen.svg', './tests.html', './tests.js'];
 self.addEventListener('install', function (e) {
